@@ -4,43 +4,21 @@ Backend service powering the Islamic Q&A system using **Retrieval-Augmented Gene
 
 ## API Design
 
-### General Endpoint
-* `POST /api/v1/general/ask`
-  * **Purpose:** Returns clear, concise, easy-to-follow answers tailored for the general public.
-  * **Retrieval Strategy:** Uses simplified/curated general knowledge sources and prompts tuned for clarity over exhaustive detail.
-
-### Specialized Questions Collection
-* `POST /api/v1/special/aqeedah` — Grounded in Ahlus-Sunnah wal-Jama'ah (Salafi methodology).
-* `POST /api/v1/special/tafsir` — Retrieves across multiple Tafsir works by various scholars.
-* `POST /api/v1/special/hadith` — Scoped initially to authentic (Sahih) hadith collections.
-* `POST /api/v1/special/seerah-prophet` — Scoped to Prophet's Seerah sources.
-* `POST /api/v1/special/companions` — Scoped to biographies of the Companions.
-* `POST /api/v1/special/fiqh` — Retrieves and synthesizes rulings across the four Madhhabs.
-
-## RAG Pipeline
-1. **Ingestion & Chunking:** Clean Arabic/multilingual texts, preserve structural metadata (`domain`, `book`, `scholar`, `chapter`, `authenticity_grade`, `madhhab`), and split into semantically coherent chunks.
-2. **Embeddings & Indexing:** Generate embeddings and store chunks with metadata filters in a Vector Database (supporting hybrid keyword + vector search for Arabic/Islamic terminology).
-3. **Filtered Retrieval:** Query the index filtered by the requested endpoint's domain (and authenticity/madhhab tags where applicable).
-4. **Grounded Generation & Citations:** Pass retrieved chunks to the LLM with strict system instructions to rely on provided context, state uncertainty when evidence is missing, and return structured citations.
+* `POST /api/v0.1.0/health` - App information to test
 
 ## Project Structure (Suggested)
 ```text
-ai-service/
-├── app/
-│   ├── api/
-│   │   ├── routes/
-│   │   │   ├── general.py
-│   │   │   └── special.py
-│   │   └── schemas.py
-│   ├── rag/
-│   │   ├── ingest.py
-│   │   ├── retriever.py
-│   │   ├── generator.py
-│   │   └── prompts/
+AI System/
+├── src/
+│   ├── routes/
+│   │   ├── __init__.py
+│   │   └── BaseRoute.py
+│   ├── main.py
 │   └── config.py
-├── data/
-│   └── raw/
-├── tests/
+├── .env
+├── .env.example
+├── python-version
+├── pyproject.toml
 └── README.md
 ```
 
